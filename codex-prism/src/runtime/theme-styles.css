@@ -492,3 +492,70 @@ html[data-codex-prism-title-style="veil"] #root [data-app-shell-frame] {
   html:is([data-codex-prism-perf-mode="performance"],[data-codex-prism-reduce-codex-motion="1"]) #root [data-markdown-text-style="assistant-message"],
   #root [data-cp-distant] [data-markdown-text-style="assistant-message"]{backdrop-filter:none!important}
 }
+
+/* Starway 4.2 · Native settings share the existing sky. Portals may live outside #root. */
+@media screen and (forced-colors:none) {
+  html[data-codex-prism-enabled="1"][data-codex-prism-wallpaper="1"] {
+    --sw-settings-pane:color-mix(in srgb,var(--cp-bg) calc(36% + 38% * var(--codex-prism-panel-alpha,.47)),transparent);
+    --sw-settings-nav:color-mix(in srgb,var(--cp-side) calc(43% + 43% * var(--codex-prism-panel-alpha,.47)),transparent);
+    --sw-settings-card:color-mix(in srgb,var(--cp-card) calc(42% + 45% * var(--codex-prism-panel-alpha,.47)),transparent);
+    --sw-settings-frost:blur(5px) saturate(1.12);
+    --sw-settings-halo:transparent;
+    &[data-codex-prism-glow="1"] {
+      --sw-settings-halo:color-mix(in srgb,var(--cp-tint) calc(16% * var(--codex-prism-intensity,0)),transparent);
+    }
+    &:is([data-codex-prism-perf-mode="performance"],[data-codex-prism-reduce-codex-motion="1"]) {
+      --sw-settings-frost:none;
+    }
+    @media (prefers-reduced-transparency:reduce) {
+      --sw-settings-pane:var(--cp-bg);
+      --sw-settings-nav:var(--cp-side);
+      --sw-settings-card:var(--cp-card);
+      --sw-settings-frost:none;
+    }
+
+    /* A mounted modal sits over a live chat. Leave its title bar and the wallpaper alone. */
+    & body:has(.settings-dialog-backdrop:not([hidden],[data-state="closed"])):has(.settings-dialog:not([hidden],[data-state="closed"]))
+      #root :is([data-app-shell-main-surface],[data-app-shell-left-panel-appearance]):not(:has(.settings-dialog)) {
+      opacity:0!important;
+    }
+    & .settings-dialog-backdrop {
+      background:color-mix(in srgb,var(--cp-bg) 18%,transparent)!important;
+      backdrop-filter:none!important;
+    }
+    & .settings-dialog {
+      background:transparent!important;
+      outline-color:var(--cp-sheen)!important;
+      box-shadow:0 22px 80px -12px var(--cp-shade),inset 0 1px var(--cp-sheen);
+    }
+    & .settings-dialog-sidebar,
+    & #root [data-app-shell-left-panel-appearance]:has([data-settings-nav-scroll-container]) {
+      background:var(--sw-settings-nav)!important;
+      border-inline-end-color:var(--cp-line)!important;
+      backdrop-filter:var(--sw-settings-frost)!important;
+    }
+    & [data-settings-nav-scroll-container] [aria-current="page"] {
+      background:linear-gradient(105deg,color-mix(in srgb,var(--cp-tint) 20%,transparent),color-mix(in srgb,var(--cp-tint) 7%,transparent))!important;
+      color:var(--cp-ink)!important;
+      box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cp-tint) 24%,transparent),0 3px 18px -4px var(--sw-settings-halo)!important;
+      & .text-codex-icon-active {color:color-mix(in srgb,var(--cp-tint) 72%,var(--cp-ink))!important}
+    }
+
+    /* Exclude display:contents wrappers used by standalone integration dialogs. */
+    & [data-settings-panel]:not(.contents) {
+      background:linear-gradient(145deg,color-mix(in srgb,var(--cp-tint) 6%,transparent),transparent 39%),var(--sw-settings-pane)!important;
+      backdrop-filter:var(--sw-settings-frost);
+      & :is(.settings-dialog-content,[class~="electron:bg-surface"].h-full:has(.scrollbar-stable)) {
+        background:transparent!important;
+      }
+      & [class~="[--settings-surface-background:initial]"][class~="[--settings-row-padding-inline:initial]"] {
+        --settings-row-padding-inline:clamp(10px,1.2vw,16px)!important;
+        --settings-surface-background:transparent!important;
+        background:var(--sw-settings-card)!important;
+        border-radius:min(16px,var(--cp-radius))!important;
+        border-color:var(--cp-line)!important;
+        box-shadow:inset 0 0 0 1px var(--cp-line),inset 0 1px var(--cp-sheen),0 5px 16px -10px var(--cp-shade);
+      }
+    }
+  }
+}

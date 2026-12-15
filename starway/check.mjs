@@ -23,9 +23,16 @@ try{
  const feed=n=>p.evaluate(n=>window.__codexPrismQuota(n),n);
  const lum=()=>p.locator('.starway-orbit').evaluate(e=>Number(getComputedStyle(e).opacity));
  await feed(0);await p.waitForTimeout(480);assert(await lum()>.36);assert(await lum()<1);
- await p.waitForTimeout(1320);assert(Math.abs((await lum())-.36)<.01);assert.deepEqual(await props('#a'),bot);
- await feed(25);await p.waitForTimeout(1750);assert(Math.abs((await lum())-.68)<.01);
- await feed(null);await p.waitForTimeout(1750);assert.equal(await lum(),1);
+ // Wait for a rendered frame at the target, including on busy Windows hosts.
+ const settled=target=>p.waitForFunction(t=>{
+   const canvas=document.querySelector('.starway-orbit');
+   if(!canvas)return false;
+   const opacity=Number(getComputedStyle(canvas).opacity);
+   return t===1?opacity===1:Math.abs(opacity-t)<.01;
+ },target,{timeout:4000});
+ await settled(.36);assert.deepEqual(await props('#a'),bot);
+ await feed(25);await settled(.68);
+ await feed(null);await settled(1);
  await p.evaluate(c=>window.__codexPrismApplyHostState(c,false),{...cfg,wallpaper:{...cfg.wallpaper,bubbleAlpha:78}});
  assert.deepEqual(await props('#a'),await props('[data-user-message-bubble]'));assert.notEqual((await props('#a'))[0],bot[0]);
  await p.locator('#a code').evaluate(e=>{e.textContent='x'.repeat(1100)});

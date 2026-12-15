@@ -1,4 +1,4 @@
-# Codex Prism · 星环天梯 4.1
+# Codex Prism · 星环天梯 4.2
 
 用于 Windows 版 Codex 的非官方桌面主题。六幅天空对应六个推理档位，额度控制环境光和动画速度。会话菜单可打开原生模型与推理选择器，用户消息和助手回复使用同款半透明气泡。
 
@@ -32,6 +32,14 @@ node start.mjs
 
 气泡共用底色、边线、圆角和模糊，默认不透明度 54%。自定义样式作用于有壁纸的会话。经典气泡模式和无壁纸界面保留应用原样。代码块可横向滚动。
 
+## Codex 原生设置
+
+开启壁纸后，原生设置的独立页面和浮窗沿用会话的动态背景。导航选中项跟随场景配色，分组卡片和左侧导航的透明度随壁纸面板浓度调整。浮窗打开时，聊天文字和会话列表暂时隐去。关闭壁纸即可停用这组样式。原生选项、快捷键和配置存储方式不变。
+
+下图用模拟控件展示 Ultra 档的效果。实际设置项以本机 Codex 版本为准。
+
+![原生设置浮窗的隔离测试预览](docs/settings.png)
+
 ## 场景与额度
 
 | 档位 | 画面 | 代表动效 |
@@ -63,6 +71,7 @@ node codex-prism/src/tools/privacy-gate.mjs
 
 ```powershell
 node starway/check.mjs
+node starway/settings-check.mjs
 node integration.mjs
 node --test codex-prism/test/renderer.browser.mjs
 ```
