@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'; form-action 'none'">
+<title>星环天梯 4.1 · 额度联动 · Codex Prism</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081326;color:#f0f6ff;font:14px/1.5 "Segoe UI Variable Text","Microsoft YaHei UI",sans-serif}
+:root{--tone:#93ddff;--panel:.47;--bubble:.54;--dim:.18;--blur:0px;--overlay:.09;--beam:.7}
+main{position:fixed;inset:0;background:#0a1828}
+#wc,#wc video,#wc img,.tint{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+#wc{filter:blur(var(--blur));transition:filter .4s}
+.tint{background:linear-gradient(180deg,#07153466,transparent 18%,transparent 76%,#03163070),rgba(3,13,28,var(--dim));transition:background .3s}
+body.plain #wc{display:none}
+.screen{position:fixed;inset:0;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 31px;height:77px;position:relative;pointer-events:auto}
+.brand,.right,.label,.mode,.meta{display:flex;align-items:center}
+.brand{gap:10px}.brand b{font-weight:600;font-size:19px;letter-spacing:.7px}.brand em{font-style:normal;font-size:10px;letter-spacing:2.8px;color:#bdd9ee;text-transform:uppercase;margin:4px 0 0 2px;border-left:1px solid #c1e1ff6e;padding-left:13px;font-weight:500}
+.brand>.gem{height:31px;width:31px;filter:drop-shadow(0 0 8px #53cdf7a3)}
+.label{font-size:12px;gap:7px;letter-spacing:1px;color:#deefff;text-shadow:0 1px 6px #021532}
+.label i{width:6px;height:6px;background:#84f0e2;border-radius:50%;box-shadow:0 0 8px #65eeec}
+.right{gap:10px}.right .label{margin-right:10px}
+button{border:0;display:inline-flex;justify-content:center;align-items:center;font:inherit;cursor:pointer;padding:0;color:inherit;background:none}
+button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.ctrl{width:35px;height:35px;border-radius:50%;border:1px solid #d1edff4d;background:#0c22445c;backdrop-filter:blur(14px)}.ctrl:hover{background:#457dbdb8}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:none}
+.deck{width:min(665px,calc(100vw - 52px));left:50%;transform:translateX(-50%);position:absolute;bottom:clamp(24px,5vh,65px);pointer-events:auto}
+.glass{position:relative;padding:17px 18px 14px 21px;border:1px solid #def0ff6b;border-radius:21px;background:linear-gradient(114deg,rgba(28,54,82,.46),rgba(13,30,48,.34)),rgba(6,22,47,var(--panel));backdrop-filter:blur(21px) saturate(115%);box-shadow:0 16px 40px #00163044,inset 0 0 0 1px #ffffff12;transition:background .35s}
+.glass:before,.glass:after{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;opacity:var(--beam)}
+.glass:before{padding:1.3px;background:linear-gradient(123deg,#cedfff 0%,var(--tone) 8%,transparent 33%,#fffffe20 48%,var(--tone) 84%,#ffe1a0 100%);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.glass:after{box-shadow:-6px 0 22px #599cef4d,6px 0 24px #5ad6f570,inset 0 0 24px #6ecfff27}
+.glass.flash:before{animation:flash 1.1s ease-in-out 2;background-size:300%;background-image:linear-gradient(105deg,transparent 29%,#eff6ff 36%,var(--tone) 40%,#2536574a 51%,#ffe0ab 53%,transparent 65%)}
+@keyframes flash{0%{background-position:100%}100%{background-position:0%}}
+textarea{width:100%;height:32px;font:15px/1.45 "Segoe UI Variable Text","Microsoft YaHei UI",sans-serif;background:none;outline:0;border:0;resize:none;margin:0;padding:0;color:#f3f9ff;scrollbar-width:thin;caret-color:var(--tone)}
+textarea::placeholder{color:#cedaee}
+.meta{justify-content:space-between;gap:9px;margin-top:7px}.mode{font-size:12px;color:#dbeeff;letter-spacing:.5px;gap:7px}.mode svg{color:var(--tone)}
+#go{width:32px;height:32px;background:var(--tone);border-radius:50%;color:#07203a;transition:transform .2s}#go:hover{transform:scale(1.08)}
+#sample{color:#d9eaff;border:1px solid #adcff349;padding:5px 10px;border-radius:7px;font-size:12px;margin-left:auto;background:#4775a229}#sample:hover{background:#608dc279}
+#call{gap:7px;font-size:12px;letter-spacing:.7px;padding:4px 0}#call svg{color:var(--tone)}.textk{opacity:.82;font:11px/1.2 Consolas,monospace}
+#feedback{margin:0 auto 12px;width:fit-content;max-width:100%;border-radius:13px;padding:11px 19px;border:1px solid #bee9ff63;background:rgba(12,31,54,calc(.27 + var(--bubble)*.68));backdrop-filter:blur(21px);font-size:13px;overflow-wrap:anywhere}
+#feedback span{color:var(--tone);margin-right:10px}
+#help{position:absolute;bottom:25px;left:29px;line-height:1.9;color:#d6e3f5;font-size:11px;letter-spacing:1px;text-shadow:0 1px 5px #001330}
+#help strong{display:block;font-size:14px;font-weight:500;letter-spacing:3px}
+#help small{font-size:9px;letter-spacing:2px}
+#back{position:fixed;top:22px;right:24px;border-radius:20px;gap:9px;padding:8px 16px;border:1px solid #def4ff59;background:#0d224785;backdrop-filter:blur(15px);opacity:0;transition:opacity .35s;display:none}
+body.zen #back{display:flex}body.zen .screen,body.zen .tint,body.zen #starway-menu{display:none!important}body.zen #wc{filter:none}
+body.active #back,#back:focus{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:1060px){#help{display:none}}
+@media(max-height:690px){.deck{bottom:17px}.glass{padding:12px 15px 10px}.meta{margin-top:1px}.top{height:58px}textarea{height:26px}}
+@media(max-height:555px){body:has(#starway-menu[data-shown]) .deck{display:none}}
+@media(max-width:620px){.top{padding:0 15px;height:65px}.deck{width:calc(100% - 34px);bottom:22px}.brand em,.textk{display:none}.brand b{font-size:17px}.brand{gap:5px}.brand>.gem{width:26px}.right{gap:6px}.right .label{font-size:11px;margin-right:4px}.ctrl{width:32px;height:32px}.glass{padding:15px 15px 13px}.meta{gap:6px}textarea{font-size:14px}.label i{width:5px;height:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+main{touch-action:none}textarea::placeholder{font-size:14px}
+body:has(#starway-menu[show-art]) .screen{visibility:hidden}
+.glass{border-radius:13px 13px 16px 16px;background:linear-gradient(118deg,#14274788,#10243c50),rgba(7,21,41,var(--panel))}
+.deck{bottom:clamp(15px,5vh,60px)}.top{background:linear-gradient(#0614314a,transparent)}
+.brand .gem{width:25px;height:25px}.brand b{font-weight:500}.brand em{font-size:9px}
+#sample{border-radius:4px}
+#feedback{border-radius:3px;box-shadow:0 0 0 3px #cdefff33}
+#go{box-shadow:0 0 0 2px #224061,0 0 0 3px #9fdafeca}
+@media(max-width:870px){#help{display:none}}
+@media(max-height:725px){.deck{bottom:17px}.glass{padding:13px 16px 11px}.meta{margin-top:0}textarea{height:28px}.top{height:58px}}
+@media(max-height:670px){body:has(#starway-menu[data-shown]) .deck{display:none}}
+@media(max-height:510px){body:has(#starway-menu[data-shown]) .top{visibility:hidden}}
+@media(max-width:400px){.brand b{font-size:16px}.right .label{letter-spacing:0}.right{gap:5px}.ctrl{width:28px;height:28px}.top{padding:0 11px}.right .label{margin-right:1px}textarea::placeholder{font-size:12px}}
+
+#effort{display:flex;align-items:center;margin:auto;gap:2px;font-size:12px;padding:2px;border-radius:6px;border:1px solid #b1ddff42;background:#07173088}
+#effort button{min-width:31px;height:24px;color:#ecf4ff;border-radius:4px;transition:background .3s,color .3s;padding:0 6px}
+#effort button:hover{background:#eef8ff29}#effort button[aria-pressed=true]{color:#07182d;background:var(--tone);font-weight:600}
+#effort span{padding:0 9px 0 7px;letter-spacing:1px;color:#d0e0ff}
+#effort em{border-left:1px solid #f1faff59;font-style:normal;margin-left:5px;padding:0 8px 0 10px;letter-spacing:1px;color:var(--tone)}
+#sample{margin-left:0}
+.glass:after{box-shadow:-6px 0 21px color-mix(in srgb,var(--tone) 30%,transparent),6px 0 24px color-mix(in srgb,var(--tone) 46%,transparent),inset 0 0 24px color-mix(in srgb,var(--tone) 16%,transparent);transition:opacity .85s,box-shadow .85s}
+.glass:before{transition:opacity .85s}
+#go{transition:background-color .8s,box-shadow .8s,transform .2s;box-shadow:0 0 0 2px #224061,0 0 0 3px var(--tone)}
+@media(max-width:635px){#sample,.textk{display:none}.meta{gap:5px}#effort button{min-width:28px}}
+@media(max-width:435px){#effort em{display:none}#effort span{font-size:11px;padding:0 3px}#call{font-size:11px;gap:3px}#go{width:27px;height:27px}}
+@media(max-width:366px){#effort span,#call svg{display:none}#effort button{min-width:25px}}
+.deck{width:min(720px,calc(100vw - 52px))}#effort button:disabled{opacity:.35;cursor:not-allowed}#effort button{min-width:29px}#effort em{padding:0 6px 0 9px}
+@media(max-width:750px){#sample,.textk{display:none}}
+@media(max-width:577px){#effort em,#effort span{display:none}#effort button{padding:0 5px;min-width:25px}.deck{width:calc(100vw - 24px)}}
+@media(max-width:466px){#call{font-size:0;gap:0}#call svg{display:block}#effort button{font-size:11px;padding:0 4px;min-width:22px}.glass{padding:12px 11px}.meta{gap:3px}}
+@media(max-width:335px){#effort button{min-width:18px;padding:0 3px}#effort{gap:1px}}
+#meter-demo{display:flex;align-items:center;gap:12px;padding:7px 14px;background:#0a152d75;backdrop-filter:blur(16px);border-radius:20px;box-shadow:inset 0 0 0 1px #d7ebff40;color:#e3efff;font-size:12px;pointer-events:auto}
+#meter-demo output{min-width:38px;text-align:right;font-variant-numeric:tabular-nums;color:var(--tone)}
+#remaining{width:clamp(84px,9vw,145px);accent-color:var(--tone);margin:0;cursor:pointer}
+.thread{position:absolute;inset:84px 0 180px;width:min(720px,calc(100vw - 46px));margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:18px;pointer-events:none}
+.thread .msg{pointer-events:auto;max-width:87%;width:fit-content;box-sizing:border-box;padding:12px 18px;font:15px/1.78 'Segoe UI','Microsoft YaHei UI',sans-serif;color:#f1f2f5;
+ background:linear-gradient(122deg,color-mix(in srgb,var(--tone) 10%,transparent),transparent 78%),color-mix(in srgb,color-mix(in srgb,var(--tone) 16%,#18191e) calc(100% * var(--bubble)),transparent);
+ border-radius:18px;box-shadow:inset 0 1px 0 #ffffff17,inset 0 0 0 1px color-mix(in srgb,var(--tone) 19%,#e1e9ff17),0 5px 18px -8px #0004;backdrop-filter:blur(13px) saturate(1.18);text-shadow:0 1px 4px #0e0e11a6}
+.thread .mine{align-self:flex-end}.thread .reply{max-width:78%}.thread .reply p{margin:0 0 10px}.thread .reply p:last-child{margin:0}.reply b{color:#fff}
+body:has(#starway-menu[data-shown]) .thread, body:has(#feedback:not([hidden])) .thread{display:none}
+@media(max-width:730px){.brand em,.right .label{display:none}.thread{inset-block:78px 149px}.thread .reply{max-width:96%}.thread .msg{font-size:14px;padding:10px 14px}#meter-demo{gap:6px;padding:5px 9px}}
+@media(max-width:520px){.brand b,#meter-demo span{display:none}.top{padding:0 11px}.right{gap:5px}.thread{gap:11px}.thread .reply p:nth-child(2){display:none}}
+@media(max-height:530px){.thread{display:none}}@media(max-height:665px){.thread .reply p:nth-child(2){display:none}}
+</style></head>
+<body>
+<main><div id="wc"><img alt="云海之上的环形轨道城市" src="data:image/png;base64,__PICTURE__"><video muted loop playsinline preload="auto" src="data:video/mp4;base64,__VIDEO__"></video></div><div class="tint"></div></main>
+<div class="screen">
+<div class="top">
+ <div class="brand"><svg class="gem" viewBox="0 0 36 36"><path d="M18 2 33 12 18 34 3 12Z" stroke="#d4f4ff"/><path d="M18 2 11 12 18 34 25 12Z" fill="#97dcff" stroke="none"/><path d="M18 2 25 12H11Z" fill="#ebfaff" stroke="none"/><path d="M18 34 25 12 33 12Z" fill="#5a8aad" stroke="none"/><path d="M3 12H33" stroke="#f3fff9"/></svg><b>Codex</b><em>PRISM</em></div>
+ <label id="meter-demo" title="只模拟本页的额度"><span>模拟</span>剩余额度<input id="remaining" type="range" min="0" max="100" value="100" aria-label="模拟剩余额度"><output for="remaining">100%</output></label>
+ <div class="right"><span class="label"><i></i>离线预览</span>
+ <button class="ctrl" id="sound" title="关闭菜单音效" aria-label="关闭菜单音效"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+ <button class="ctrl" id="pause" title="暂停壁纸" aria-label="暂停壁纸"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+ <button class="ctrl" id="zen" title="欣赏壁纸" aria-label="欣赏壁纸"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg></button>
+ </div>
+</div>
+<div id="help"><strong>星环天梯</strong><small>STARWAY　/　04</small></div>
+<section class="thread" aria-label="示例对话">
+ <div class="msg mine">额度快用完的时候，背景会怎么变？</div>
+ <div class="msg reply"><p><b>光会变暗，运动也会放慢。</b> 试着往左拖动上方的额度滑块，看看轨道上的灯光和飞船。</p><p>切换到 <b>Max</b> 可以观察太阳帆。恢复额度后，帆群会从当前位置逐渐加速，文字和气泡的亮度保持不变。</p></div>
+</section>
+<div class="deck">
+ <div id="feedback" role="status" hidden></div>
+ <div class="glass">
+ <textarea maxlength="180" spellcheck="false" aria-label="仅在本页试打" placeholder="输入试试，或在空白处向下划出会话菜单"></textarea>
+ <div class="meta"><button id="call" title="点击或下拉右侧棱镜"><svg viewBox="0 0 24 24"><path d="M12 2 22 8 12 22 2 8ZM2 8h20M12 2 8 8 12 22 16 8Z"/></svg> 会话菜单 <span class="textk">Alt ⇧ S</span></button>
+ <div id="effort" role="group" aria-label="模拟推理强度"><span>推理</span><button>轻量</button><button>中</button><button>高</button><button>超高</button><button>Max</button><button>Ultra</button><em aria-live="polite">入轨</em></div>
+ <button id="sample">演示任务反馈</button><button id="go" aria-label="演示一次任务" title="只播放本地演示"><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" stroke-width="2.1"/></svg></button></div>
+ </div>
+</div>
+</div>
+<button id="back">退出壁纸预览　Esc</button>
+<script>
+__ORBIT__
+const $=s=>document.querySelector(s),video=$('video'),img=$('img'),glass=$('.glass'),screen=$('.screen'),input=$('textarea');
+const config=__CONFIG__;
+let menu,idleTimer,typing=false,pause=matchMedia('(prefers-reduced-motion:reduce)').matches,immersive=false;
+const controls=Array.from(document.querySelectorAll('#effort button'));
+const sky=mountStarwaySky(document,window,()=>{
+ const on=sky.linked(),n=sky.index(),style=document.documentElement.style;
+ style.setProperty('--tone',on?'var(--starway-tone)':({amber:'#ffd08a',mono:'#e7edf6'})[config.accent]||'#9fe4ff');
+ style.setProperty('--beam',config.ambientGlow?sky.power():0);
+ controls.forEach((b,i)=>{b.setAttribute('aria-pressed',String(sky.effort()===i));b.disabled=i===5&&sky.model()==='6 Luna'});
+ $('#effort em').textContent=on?sky.names[n]:'手动';
+ $('#help strong').textContent=on?['高山观测站','天梯工程','环轨空港','浮空都会','日蚀戴森球','极光云城'][n]:'星环天梯';
+ $('#help small').textContent=on?'STAGE　0'+(n+1)+'　/　06':'STARWAY　/　04';
+ adjustVideo();
+ menu?.update()
+});
+sky.simulate(2,'6.3 Astra');
+controls.forEach((b,i)=>{
+ b.title='模拟'+sky.levels[i]+'推理强度 · '+sky.names[i];
+ b.onclick=()=>{sky.simulate(i);if(!sky.linked())patch({wallpaper:{enabled:true,scene:'starway'}})}
+});
+function adjustVideo(){
+ const showing=!config.wallpaper.scene&&config.wallpaper.kind==='video'&&config.wallpaper.enabled;
+ const running=sky.linked()&&sky.moving(),frozen=running?sky.paused():pause;
+ $('#pause').hidden=!showing&&!running;
+ video.hidden=!showing;
+ $('#pause path').setAttribute('d',frozen?'M6 4l13 8-13 8z':'M8 5v14M16 5v14');
+ $('#pause').title=$('#pause').ariaLabel=frozen?'播放壁纸':'暂停壁纸';
+ if(!showing||pause||document.hidden||(typing&&config.inputPriority))video.pause();
+ else if(video.paused)video.play().catch(()=>{if(!typing&&!document.hidden){pause=true;adjustVideo()}})
+}
+function paint(){
+ const cfg=config,wp=cfg.wallpaper,style=document.documentElement.style;
+ const set=(k,v)=>style.setProperty('--'+k,v);
+ set('tone',({amber:'#ffd08a',mono:'#e7edf6'})[cfg.accent]||'#9fe4ff');
+ set('dim',Math.min(.93,wp.dim/100+.28*wp.convOverlay/100));set('blur',wp.blur+'px');set('panel',wp.panelAlpha/100);set('bubble',wp.bubbleAlpha/100);
+ set('beam',cfg.ambientGlow?cfg.intensity/100:0);
+ document.body.classList.toggle('plain',!wp.enabled);
+ glass.style.backdropFilter=cfg.liquidGlass?'blur('+(.31*cfg.glassStrength)+'px) saturate(120%)':'none';
+ glass.style.backgroundColor=cfg.liquidGlass?'':'#091a30';
+ sky.apply(cfg,$('#wc'));adjustVideo();
+}
+function patch(change){
+ Object.assign(config,{...change,wallpaper:{...config.wallpaper,...change.wallpaper}});
+ paint()
+}
+let run,done;
+function demo(){
+ menu.close(false);clearTimeout(run);clearTimeout(done);
+ const t=$('#feedback');t.hidden=false;
+ glass.classList.remove('flash');void glass.offsetWidth;
+ if(config.taskFlow&&['smooth','ultra'].includes(config.motionLevel))glass.classList.add('flash');
+ const msg=(a,b)=>{let s=document.createElement('span');s.textContent=a;t.replaceChildren(s,document.createTextNode(b))};
+ menu.setPhase('testing');msg('演示中','正在整理轨道观测记录…');
+ run=setTimeout(()=>{menu.setPhase('done');msg('演示完成','已整理 3 条观测记录。内容仅在本页显示。');glass.classList.remove('flash')},2100);
+ done=setTimeout(()=>{menu.setPhase('idle');t.hidden=true},5500)
+}
+let hide,originalWall;
+function wake(){if(immersive){document.body.classList.add('active');clearTimeout(hide);hide=setTimeout(()=>document.body.classList.remove('active'),2100)}}
+function zen(){
+ if(!immersive){originalWall=config.wallpaper.enabled;if(!originalWall)patch({wallpaper:{enabled:true}})}
+ else if(!originalWall)patch({wallpaper:{enabled:false}});
+ menu.update();
+ menu.close(false);immersive=!immersive;document.body.classList.toggle('zen',immersive);wake()
+}
+menu=mountStarway(document,window,{sky,read:()=>config,patch,preview:true,zen,demo,blocked:()=>immersive,blank:t=>!!t.closest('main'),onSound:v=>{ $('#waves').setAttribute('d',v?'M16 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6-6 6');$('#sound').title=$('#sound').ariaLabel=v?'关闭菜单音效':'开启菜单音效'}});
+document.addEventListener('visibilitychange',adjustVideo);
+$('#pause').onclick=()=>{if(sky.linked())sky.pauseMotion(!sky.paused());else pause=!pause;adjustVideo()};
+$('#back').onclick=$('#zen').onclick=zen;$('#call').onclick=()=>menu.open();
+$('#go').onclick=$('#sample').onclick=demo;
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();demo()}};
+input.oninput=()=>{typing=true;clearTimeout(idleTimer);adjustVideo();idleTimer=setTimeout(()=>{typing=false;adjustVideo()},380)};
+window.addEventListener('pointermove',wake);
+document.querySelector('main').onclick=()=>{if(immersive)zen()};
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&immersive)zen()});
+$('#sound').onclick=()=>menu.setSound();paint();
+const demoRange=$('#remaining');
+demoRange.oninput=()=>{sky.setQuota(Number(demoRange.value));$('#meter-demo output').textContent=demoRange.value+'%'};
+demoRange.oninput();
+</script></body></html>

@@ -1,0 +1,23 @@
+# Per-user state stays on the device
+/Data/
+/.codex-prism/
+/.codex/
+**/node_modules/
+*.bak
+*.log
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.jsonl
+*.sqlite*
+*.db
+*.lnk
+*.zip
+*.exe
+state.json
+local-config.json
+.DS_Store
+Thumbs.db

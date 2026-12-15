@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.mp4 binary
+*.ps1 text eol=crlf
+preview.html linguist-generated=true
+codex-prism/src/runtime/runtime-entry.js linguist-generated=true
